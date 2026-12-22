@@ -91,7 +91,10 @@ final class Hijri
     {
         $calendar = IntlCalendar::createInstance($timezone, 'en'.self::CALENDAR);
         $calendar->clear();
-        $calendar->setDate($year, $month - 1, $day);
+        // Field by field: works on PHP 8.2 (setDate() needs 8.3) without the 8.4 deprecation of set($y, $m, $d).
+        $calendar->set(IntlCalendar::FIELD_YEAR, $year);
+        $calendar->set(IntlCalendar::FIELD_MONTH, $month - 1);
+        $calendar->set(IntlCalendar::FIELD_DAY_OF_MONTH, $day);
         $calendar->set(IntlCalendar::FIELD_HOUR_OF_DAY, 12);
 
         return $calendar;
