@@ -1,0 +1,20 @@
+{
+    "name": "laravel-arabic-skills",
+    "owner": {
+        "name": "Omar Ayman",
+        "url": "https://github.com/Omar-AAyman"
+    },
+    "metadata": {
+        "description": "Agent skills for building Arabic, RTL and Middle East (Egypt, Saudi Arabia) features in Laravel and Filament."
+    },
+    "plugins": [
+        {
+            "name": "laravel-arabic",
+            "source": "./plugins/laravel-arabic",
+            "description": "Arabic and RTL in Laravel and Filament, Egyptian and Saudi data, Hijri (Umm al-Qura) dates, and Arabic search.",
+            "version": "1.0.0",
+            "category": "development",
+            "tags": ["laravel", "filament", "arabic", "rtl", "hijri", "egypt", "saudi-arabia", "i18n"]
+        }
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "laravel-arabic",
+    "version": "1.0.0",
+    "description": "Arabic and RTL in Laravel and Filament, Egyptian and Saudi data, Hijri (Umm al-Qura) dates, and Arabic search.",
+    "author": {
+        "name": "Omar Ayman",
+        "url": "https://github.com/Omar-AAyman"
+    },
+    "homepage": "https://github.com/Omar-AAyman/laravel-arabic-skills",
+    "repository": "https://github.com/Omar-AAyman/laravel-arabic-skills",
+    "license": "MIT",
+    "keywords": ["laravel", "filament", "arabic", "rtl", "hijri", "umm-al-qura", "egypt", "saudi-arabia", "localization", "search"]
+}
