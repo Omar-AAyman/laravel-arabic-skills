@@ -1,0 +1,22 @@
+name: Wrong or outdated advice
+description: A skill told the agent to do something wrong, or a script gives a wrong result.
+labels: [bug]
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      options: [laravel-arabic-rtl, mena-data-laravel, hijri-dates-laravel, laravel-arabic-search]
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What the agent did, and what is correct
+      description: Include a source if it is about a format or a rule in the region.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Claude Code, Laravel and PHP versions
