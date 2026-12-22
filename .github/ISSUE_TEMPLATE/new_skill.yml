@@ -1,0 +1,15 @@
+name: New skill or topic
+description: Suggest something Arabic or MENA-specific that agents get wrong in Laravel apps.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: gap
+    attributes:
+      label: What agents get wrong today
+      placeholder: Agents format Saudi riyal amounts as "SAR 1,000" instead of ...
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What the correct approach is
