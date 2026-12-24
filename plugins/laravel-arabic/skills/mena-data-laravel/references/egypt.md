@@ -1,6 +1,6 @@
 # Egyptian data
 
-Package: `omar-aayman/laravel-egypt-validation` (Laravel 12 and 13). String rules and rule objects, Arabic and English messages, all accept Arabic-Indic digits.
+Package: `omar-aayman/laravel-egypt-validation` 1.2 or later (Laravel 12 and 13). String rules and rule objects, Arabic and English messages, all accept Arabic-Indic digits.
 
 ## National ID (الرقم القومي) - 14 digits
 
@@ -49,9 +49,17 @@ Number portability means the prefix shows the original operator, not necessarily
 
 9 digits, often written `123-456-789` (`egyptian_tax_number`). Needed on B2B invoices and for the ETA e-invoicing system.
 
+## Licence plates (لوحات المركبات)
+
+1 to 3 Arabic letters and a number of 1 to 4 digits (`egyptian_licence_plate`). Do not require three letters and four digits: Cairo has three digits, Giza two letters, and plates sold at auction can be as short as `هـ 3`.
+
+```php
+Egypt::licencePlate('١٢٣٤ س ا ب')?->formatted(); // س أ ب 1234 - store this
+```
+
 ## Postal code
 
-5 digits (`egyptian_postal_code`).
+7 digits in the current national system, such as `3759914` ([UPU addressing sheet](https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/egyEn.pdf)). Many addresses still carry the older 5-digit code, so accept both (`egyptian_postal_code`) and use a `string(7)` column.
 
 ## Money
 

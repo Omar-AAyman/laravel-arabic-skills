@@ -15,7 +15,8 @@ Copy [scripts/ArabicNormalizer.php](scripts/ArabicNormalizer.php) to `app/Suppor
 
 - removes diacritics (fatha, damma, kasra, sukun, shadda, tanwin, superscript alef, Quranic marks) and tatweel;
 - maps `أ إ آ ٱ` → `ا`, `ة` → `ه`, `ى` → `ي`, `ؤ` → `و`, `ئ` → `ي`;
-- maps Persian look-alikes (`ک ی`) to Arabic letters and Arabic-Indic digits to ASCII;
+- turns the letter shapes that come out of copied PDFs (`ﺃﺣﻤﺪ`) back into ordinary letters;
+- maps Persian and Urdu look-alikes (`ک ی ہ`) to Arabic letters and Arabic-Indic digits to ASCII;
 - strips bidi and zero-width marks, collapses spaces, lowercases Latin text.
 
 This is for matching only. Always display the original text.
@@ -47,6 +48,8 @@ public function scopeSearch(Builder $query, ?string $term): Builder
 
 Backfill existing rows once with a chunked command (`Product::query()->chunkById(500, fn ($rows) => $rows->each->save())`, or update the column directly to avoid events and timestamps).
 
+If you change the normalizer later, backfill again: stored text and queries must go through the same version.
+
 For several columns (name, description, SKU), either one shadow column per field or one combined `search_text` column.
 
 ## 3. Pick the search engine by size and need
@@ -57,7 +60,7 @@ For several columns (name, description, SKU), either one shadow column per field
 | Tens of thousands to millions of rows, word search | MySQL `FULLTEXT` on the shadow column, queried with `whereFullText()`. Mind `innodb_ft_min_token_size` (default 3): two-letter Arabic words are ignored unless you lower it and rebuild the index |
 | Typo tolerance, ranking, facets, instant search | Laravel Scout with Meilisearch or Typesense. Send the normalized text in `toSearchableArray()` as well as the original, so the engine and your normalizer agree |
 
-Do not rely on the database collation to fold Arabic letters. Accent-insensitive collations ignore some diacritics but do not treat `أ` and `ا` or `ة` and `ه` as equal; test before trusting it.
+Do not rely on the database collation to fold Arabic letters. On MySQL, `utf8mb4_0900_ai_ci` and `utf8mb4_unicode_ci` ignore diacritics but do not treat `أ` and `ا`, `ة` and `ه`, or `ى` and `ي` as equal, and `utf8mb4_general_ci` does not even ignore diacritics.
 
 ## 4. Filament tables
 

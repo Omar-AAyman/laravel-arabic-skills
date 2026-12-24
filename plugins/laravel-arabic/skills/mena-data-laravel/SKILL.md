@@ -23,14 +23,14 @@ class StoreCustomerRequest extends FormRequest
 }
 ```
 
-The trait is in [scripts/NormalizesArabicInput.php](scripts/NormalizesArabicInput.php): it converts the digits and strips spaces, dashes and bidi marks from the listed fields in `prepareForValidation()`. Copy it into `app/Http/Requests/Concerns/`.
+The trait is in [scripts/NormalizesArabicInput.php](scripts/NormalizesArabicInput.php): it converts the digits and strips spaces, dashes and invisible marks from the listed fields in `prepareForValidation()`. Copy it into `app/Http/Requests/Concerns/`.
 
 ## 2. Validate with real rules, not `digits:14`
 
-Use maintained packages instead of hand-written regexes:
+Use tested rules instead of regexes copied from a forum:
 
-- Egypt: `composer require omar-aayman/laravel-egypt-validation` - national ID (with birth date, gender, governorate), mobile with operator, landline, IBAN, tax number, postal code. Details in [references/egypt.md](references/egypt.md).
-- Saudi Arabia: `amenalseady11/laravel-saudi-validation` - national ID and iqama with the check digit, mobile, IBAN with bank name, VAT and CR numbers. Details in [references/saudi.md](references/saudi.md).
+- Egypt: `composer require omar-aayman/laravel-egypt-validation` - national ID (with birth date, gender, governorate), mobile with operator, landline, IBAN, tax number, licence plate, postal code. Details in [references/egypt.md](references/egypt.md).
+- Saudi Arabia: copy [scripts/SaudiData.php](scripts/SaudiData.php) to `app/Support/` - national ID and iqama with the check digit, mobile to E.164, IBAN, VAT and CR numbers. How to use it in rules is in [references/saudi.md](references/saudi.md).
 - Any country's phone numbers: `propaganistas/laravel-phone` (`'phone' => 'phone:EG,SA'`).
 
 ```php
@@ -67,13 +67,18 @@ protected function casts(): array
 protected static function booted(): void
 {
     static::saving(function (Customer $customer): void {
-        $customer->national_id_hash = hash_hmac('sha256', $customer->national_id, config('app.key'));
+        // Keep null as null: the hash of an empty value would break the unique index on the second row.
+        $customer->national_id_hash = $customer->national_id === null
+            ? null
+            : hash_hmac('sha256', $customer->national_id, config('app.key'));
     });
 }
 
 // unique index on national_id_hash; lookups:
 Customer::where('national_id_hash', hash_hmac('sha256', $input, config('app.key')))->first();
 ```
+
+Normalize `$input` first (section 1); a hash only matches when the digits are identical.
 
 - Mask in the UI and logs (`29001••••••456`), exclude from `toArray()` with `$hidden`, and never put them in URLs.
 - Rotating `APP_KEY` breaks both the encryption and the hashes; plan re-encryption (Laravel's `APP_PREVIOUS_KEYS` handles the decryption side).
