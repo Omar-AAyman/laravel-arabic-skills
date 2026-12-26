@@ -28,6 +28,10 @@ class ArabicNormalizerTest extends TestCase
             'persian digits' => ['۴۵', '45'],
             'bidi marks and spaces' => ["\u{200F}  مستشفى   الأمل \u{200E}", 'مستشفي الامل'],
             'latin is lowercased' => ['iPhone ١٥', 'iphone 15'],
+            'leading non-breaking space' => ["\u{00A0}أحمد\u{00A0}", 'احمد'],
+            'presentation forms copied from a pdf' => ["\u{FE83}\u{FEA3}\u{FEE4}\u{FEAA} \u{FEFB}", 'احمد لا'],
+            'urdu heh' => ['مدرسہ', 'مدرسه'],
+            'broken utf-8 keeps the rest' => ["أحمد \xB1 علي", 'احمد ? علي'],
             'null' => [null, ''],
         ];
     }

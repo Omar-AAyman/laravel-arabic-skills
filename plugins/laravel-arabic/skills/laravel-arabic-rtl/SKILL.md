@@ -22,11 +22,17 @@ Set the locale in middleware, in this order: an explicit choice (route segment o
 ```php
 public function handle(Request $request, Closure $next): Response
 {
-    $locale = $request->user()?->locale
-        ?? $request->session()->get('locale')
-        ?? $request->getPreferredLanguage(['ar', 'en']);
+    $supported = ['ar', 'en'];
 
-    app()->setLocale(in_array($locale, ['ar', 'en'], true) ? $locale : config('app.locale'));
+    $locale = collect([
+        $request->route('locale'),
+        $request->query('lang'),
+        $request->user()?->locale,
+        $request->session()->get('locale'),
+        $request->getPreferredLanguage($supported),
+    ])->first(fn (mixed $candidate): bool => in_array($candidate, $supported, true));
+
+    app()->setLocale($locale ?? config('app.locale'));
 
     return $next($request);
 }

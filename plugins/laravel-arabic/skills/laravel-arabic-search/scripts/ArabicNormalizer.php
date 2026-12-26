@@ -2,6 +2,8 @@
 
 namespace App\Support;
 
+use Normalizer;
+
 /**
  * Normalizes Arabic text for searching and matching (not for display).
  *
@@ -23,7 +25,7 @@ final class ArabicNormalizer
         // hamza on waw / ya → bare letter
         'ؤ' => 'و', 'ئ' => 'ي',
         // Persian / Urdu look-alikes that appear in pasted text
-        'ک' => 'ك', 'ی' => 'ي', 'ې' => 'ي',
+        'ک' => 'ك', 'ی' => 'ي', 'ې' => 'ي', 'ہ' => 'ه',
         // Arabic-Indic and Persian digits
         '٠' => '0', '١' => '1', '٢' => '2', '٣' => '3', '٤' => '4',
         '٥' => '5', '٦' => '6', '٧' => '7', '٨' => '8', '٩' => '9',
@@ -37,6 +39,10 @@ final class ArabicNormalizer
             return '';
         }
 
+        // Letter shapes copied from PDFs (ﺃﺣﻤﺪ, ﻻ) → ordinary letters. Normalizer comes with
+        // ext-intl, or with the Symfony polyfill that Laravel already installs.
+        $text = (string) Normalizer::normalize(mb_scrub($text, 'UTF-8'), Normalizer::FORM_KC);
+
         // Diacritics (tashkeel, incl. superscript alef and Quranic marks) and tatweel.
         $text = (string) preg_replace('/[\x{0610}-\x{061A}\x{064B}-\x{065F}\x{0670}\x{06D6}-\x{06ED}\x{0640}]/u', '', $text);
 
@@ -45,8 +51,8 @@ final class ArabicNormalizer
         // Bidi and zero-width marks.
         $text = (string) preg_replace('/[\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2066}-\x{2069}\x{FEFF}]/u', '', $text);
 
-        // Collapse whitespace and lowercase any Latin part.
-        $text = (string) preg_replace('/\s+/u', ' ', trim($text));
+        // Collapse whitespace (incl. non-breaking) and lowercase any Latin part.
+        $text = trim((string) preg_replace('/\s+/u', ' ', $text));
 
         return mb_strtolower($text, 'UTF-8');
     }

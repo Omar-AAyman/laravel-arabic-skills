@@ -12,7 +12,7 @@
             "name": "laravel-arabic",
             "source": "./plugins/laravel-arabic",
             "description": "Arabic and RTL in Laravel and Filament, Egyptian and Saudi data, Hijri (Umm al-Qura) dates, and Arabic search.",
-            "version": "1.0.0",
+            "version": "1.1.0",
             "category": "development",
             "tags": ["laravel", "filament", "arabic", "rtl", "hijri", "egypt", "saudi-arabia", "i18n"]
         }

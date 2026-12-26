@@ -37,7 +37,7 @@ Other agents that read `SKILL.md` files (Codex, Cursor and others): copy the fol
 ## What makes these different
 
 - **Written from production Laravel work in Egypt and Saudi Arabia**, not translated from generic i18n advice.
-- **Every piece of code in the skills is tested.** The helpers the skills tell the agent to copy (`Hijri`, `ArabicNormalizer`, `NormalizesArabicInput`, the missing-translations script, the Saudi ID check, the Arabic plural line) are run by [the test suite](tests) on PHP 8.2–8.4 in CI. The Hijri dates are pinned against the official Umm al-Qura calendar.
+- **Every piece of code in the skills is tested.** The helpers the skills tell the agent to copy (`Hijri`, `ArabicNormalizer`, `NormalizesArabicInput`, `SaudiData`, the missing-translations script, the Arabic plural line) are run by [the test suite](tests) on PHP 8.2–8.4 in CI. The Hijri dates are pinned against the official Umm al-Qura calendar.
 - **Small and focused.** Each skill loads only when the task needs it.
 
 ## Examples of what the agent then does
@@ -49,7 +49,7 @@ Other agents that read `SKILL.md` files (Codex, Cursor and others): copy the fol
 
 ## Related package
 
-[`omar-aayman/laravel-egypt-validation`](https://github.com/Omar-AAyman/laravel-egypt-validation): validation rules for Egyptian national IDs, mobiles, landlines, IBANs, tax numbers and postal codes, used by the `mena-data-laravel` skill.
+[`omar-aayman/laravel-egypt-validation`](https://github.com/Omar-AAyman/laravel-egypt-validation): validation rules for Egyptian national IDs, mobiles, landlines, IBANs, tax numbers, licence plates and postal codes, used by the `mena-data-laravel` skill.
 
 ## Contributing
 

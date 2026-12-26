@@ -20,7 +20,7 @@ Either a ready plugin (for example `bezhansalleh/filament-language-switch`) or a
 
 ```php
 ->userMenuItems([
-    MenuItem::make()
+    Action::make('locale') // Filament\Actions\Action; on Filament 3 use Filament\Navigation\MenuItem::make()
         ->label(fn (): string => app()->getLocale() === 'ar' ? 'English' : 'العربية')
         ->icon('heroicon-o-language')
         ->url(fn (): string => route('locale.switch', app()->getLocale() === 'ar' ? 'en' : 'ar')),

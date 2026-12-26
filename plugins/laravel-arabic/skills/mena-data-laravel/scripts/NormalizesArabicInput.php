@@ -48,7 +48,7 @@ trait NormalizesArabicInput
             '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9',
         ]);
 
-        // spaces (incl. non-breaking), dashes, dots, slashes, parentheses and bidi marks
-        return (string) preg_replace('/[\s\x{00A0}\-\.\/\(\)\x{200E}\x{200F}\x{202A}-\x{202E}\x{2066}-\x{2069}]+/u', '', $value);
+        // spaces (incl. non-breaking), every kind of dash, dots, slashes, parentheses, bidi and zero-width marks
+        return (string) preg_replace('/[\s\p{Pd}\x{2212}\.\/\(\)\p{Cf}]+/u', '', $value);
     }
 }
